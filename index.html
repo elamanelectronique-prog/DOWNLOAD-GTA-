@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>صفحة تنزيل - Demo Store (قالب تجريبي)</title>
+  <style>
+    :root{--bg:#0b0f16;--card:#0f1720;--accent:#4dd0e1;--glow:0 0 18px rgba(77,208,225,.15)}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    html,body{height:100%;margin:0;background:radial-gradient(ellipse at 10% 10%, rgba(77,208,225,0.04), transparent 10%), var(--bg);color:#e6eef3}
+    .container{max-width:980px;margin:36px auto;padding:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow: 0 6px 30px rgba(2,6,23,.6);border:1px solid rgba(255,255,255,0.03)}
+    h1{font-size:28px;margin:0 0 8px;background:linear-gradient(90deg,var(--accent),#8be9d6);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:var(--glow)}
+    p.lead{margin:6px 0 18px;color:#b8d7df}
+    .screenshot{height:360px;border-radius:10px;background:linear-gradient(135deg,#0b0f16 0%, rgba(255,255,255,0.02) 60%);display:flex;align-items:center;justify-content:center;color:#6c7b83;font-size:14px;border:1px solid rgba(255,255,255,0.03)}
+    .controls{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{padding:14px 20px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#7be7d9);color:#021018;box-shadow:var(--glow)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#cfeff4}
+    .meta{display:flex;gap:12px;align-items:center;margin-top:12px;color:#9fb6bd}
+    .progress-wrap{margin-top:18px;background:rgba(255,255,255,0.02);border-radius:10px;padding:10px}
+    .progress{height:14px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#8be9d6);transition:width .2s}
+    footer{margin-top:18px;color:#7f98a0;font-size:13px;text-align:center}
+    .disclaimer{margin-top:18px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);color:#d6e9ec;border:1px solid rgba(255,255,255,0.02)}
+    .stores{display:flex;gap:8px;margin-top:12px}
+    .store{padding:8px 12px;border-radius:8px;border:1px dashed rgba(255,255,255,0.03);font-size:13px;color:#bfeff7}
+    @media(max-width:640px){.screenshot{height:220px}.controls{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>صفحة تنزيل (قالب تجريبي) — "Game Demo Store"</h1>
+      <p class="lead">هاذ القالب كيوري كيفاش تقدر دير صفحة تحميل واقعية ديال لعبة (واجهة + "installer" مزيف). مَّا يقدمش أي نسخ مقرصنة ولا يشارك ملفات محمية—غير نموذج للتصميم والتجربة.</p>
+
+      <div class="screenshot" id="screenshot">صورة توضيحية للعبة / بوستر (استبدلها بصورة حقيقية)</div>
+
+      <div class="meta">
+        <div>الحجم: <strong id="size">~65 GB (تجريبي)</strong></div>
+        <div>المنصة: <strong>PC</strong></div>
+        <div>الإصدار: <strong>Demo 2025</strong></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="downloadBtn">تنزيل نسخة العرض (Demo)</button>
+        <button class="btn btn-ghost" id="installBtn">تشغيل "المثبت" المحلي (محاكاة)</button>
+        <div style="flex:1"></div>
+        <div class="stores">
+          <div class="store">ضع رابط Steam</div>
+          <div class="store">ضع رابط Epic</div>
+          <div class="store">ضع رابط GOG</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap" style="display:none">
+        <div>الحالة: <span id="status">جاهز</span></div>
+        <div class="progress" style="margin-top:8px"><div class="bar" id="bar"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:#9fb6bd"><span id="percent">0%</span><span id="speed">---</span></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>تنبيه قانوني:</strong> هاذ الموقع هو قالب تجريبي فقط. ماكيقدمش تنزيلات مرخصة للألعاب المدفوعة. إذا بغيت توزع لعبة أو تديها للناس، استعمل روابط المتاجر الرسمية أو نسخ مرخَّصة. أي محتوى مقرصن حرام وخطير قانونياً.
+      </div>
+
+      <footer>Made with ♥ — Demo Store template • 2025</footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple demo: create a small demo file and simulate installer progress.
+    const downloadBtn = document.getElementById('downloadBtn');
+    const installBtn = document.getElementById('installBtn');
+    const progressWrap = document.getElementById('progressWrap');
+    const bar = document.getElementById('bar');
+    const status = document.getElementById('status');
+    const percent = document.getElementById('percent');
+    const speed = document.getElementById('speed');
+
+    function simulateProgress(totalMs = 8000){
+      progressWrap.style.display = 'block';
+      let start = Date.now();
+      status.textContent = 'جاري التحميل...';
+      const tick = () => {
+        let elapsed = Date.now() - start;
+        let p = Math.min(1, elapsed / totalMs);
+        bar.style.width = (p*100) + '%';
+        percent.textContent = Math.floor(p*100) + '%';
+        speed.textContent = Math.floor( (p*65) ) + ' GB / ~65 GB';
+        if(p < 1) requestAnimationFrame(tick);
+        else { status.textContent = 'اكتمل التحميل (تجريبي)'; }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function makeDemoFile(){
+      // create a small text blob as a placeholder download (legal)
+      const content = 'هذا ملف تجريبي - ليس نسخة من أي لعبة. استبدله بملفات قانونية أو روابط رسمية.';
+      const blob = new Blob([content], {type: 'text/plain'});
+      return blob;
+    }
+
+    downloadBtn.addEventListener('click', ()=>{
+      simulateProgress(6000);
+      // after a bit, trigger a download of a small file
+      setTimeout(()=>{
+        const blob = makeDemoFile();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'demo-readme.txt';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }, 6200);
+    });
+
+    installBtn.addEventListener('click', ()=>{
+      simulateProgress(4000);
+      status.textContent = 'محاكاة التثبيت...';
+      setTimeout(()=>{ status.textContent = 'تم التثبيت (محاكاة)'; }, 4200);
+    });
+
+    // Optional: replace screenshot with a placeholder image (data URL) so the page looks real
+    const screenshot = document.getElementById('screenshot');
+    screenshot.style.backgroundImage = 'linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02))';
+    screenshot.style.backgroundSize = 'cover';
+    screenshot.textContent = '';
+    // simple SVG placeholder
+    const svg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'>
+        <defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='#04202a'/><stop offset='1' stop-color='#062233'/></linearGradient></defs>
+        <rect width='100%' height='100%' fill='url(#g)' rx='12'/>
+        <text x='50%' y='45%' fill='#7be7d9' font-size='48' font-family='Arial' text-anchor='middle'>Demo Game Poster</text>
+        <text x='50%' y='60%' fill='#9fb6bd' font-size='18' text-anchor='middle'>Replace with real artwork</text>
+      </svg>`)} `;
+    screenshot.style.backgroundImage = `url("${svg}")`;
+
+  </script>
+</body>
+</html>
